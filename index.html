@@ -1,0 +1,199 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bank Data PIDUM</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div id="app">
+
+    <h1>Bank Data PIDUM</h1>
+
+    <div class="tabs">
+
+        <button
+            @click="tab='dashboard'"
+            :class="{active:tab==='dashboard'}"
+        >
+            Dashboard
+        </button>
+
+        <button
+            @click="tab='input'"
+            :class="{active:tab==='input'}"
+        >
+            Input Data
+        </button>
+
+        <button
+            @click="tab='riwayat'"
+            :class="{active:tab==='riwayat'}"
+        >
+            Riwayat
+        </button>
+
+    </div>
+
+    <!-- DASHBOARD -->
+
+    <div v-show="tab==='dashboard'">
+
+        <select v-model="bulanDipilih">
+
+            <option value="">
+                Pilih Bulan
+            </option>
+
+            <option
+                v-for="item in arsip"
+                :key="item.bulan"
+                :value="item.bulan"
+            >
+                {{ item.bulan }}
+            </option>
+
+        </select>
+
+        <div
+            class="card-container"
+            v-if="laporanAktif"
+        >
+
+            <div class="card">
+                <h4>SPDP</h4>
+                <h2>{{ laporanAktif.spdp.spdp }}</h2>
+            </div>
+
+            <div class="card">
+                <h4>P-21</h4>
+                <h2>{{ laporanAktif.tahap1.p21 }}</h2>
+            </div>
+
+            <div class="card">
+                <h4>Putusan PN</h4>
+                <h2>{{ laporanAktif.penuntutan.putusanPn }}</h2>
+            </div>
+
+            <div class="card">
+                <h4>Banding</h4>
+                <h2>{{ laporanAktif.upayaHukum.banding }}</h2>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- INPUT -->
+
+    <div v-show="tab==='input'">
+
+        <h2>Input Laporan</h2>
+
+        <div class="form-group">
+            <label>Bulan</label>
+            <input
+                type="month"
+                v-model="laporan.bulan"
+            >
+        </div>
+
+        <div class="form-group">
+            <label>SPDP</label>
+            <input
+                type="number"
+                v-model.number="laporan.spdp.spdp"
+            >
+        </div>
+
+        <div class="form-group">
+            <label>P-21</label>
+            <input
+                type="number"
+                v-model.number="laporan.tahap1.p21"
+            >
+        </div>
+
+        <div class="form-group">
+            <label>Putusan PN</label>
+            <input
+                type="number"
+                v-model.number="laporan.penuntutan.putusanPn"
+            >
+        </div>
+
+        <div class="form-group">
+            <label>Banding</label>
+            <input
+                type="number"
+                v-model.number="laporan.upayaHukum.banding"
+            >
+        </div>
+
+        <button
+            class="btn"
+            @click="simpanLaporan"
+        >
+            Simpan
+        </button>
+
+    </div>
+
+    <!-- RIWAYAT -->
+
+    <div v-show="tab==='riwayat'">
+
+        <table>
+
+            <tr>
+                <th>Bulan</th>
+                <th>SPDP</th>
+                <th>P-21</th>
+                <th>Putusan PN</th>
+                <th>Banding</th>
+                <th>Aksi</th>
+            </tr>
+
+            <tr
+                v-for="(item,index) in arsip"
+                :key="index"
+            >
+                <td>{{ item.bulan }}</td>
+                <td>{{ item.spdp.spdp }}</td>
+                <td>{{ item.tahap1.p21 }}</td>
+                <td>{{ item.penuntutan.putusanPn }}</td>
+                <td>{{ item.upayaHukum.banding }}</td>
+
+                <td>
+
+                    <button
+                        @click="editLaporan(index)"
+                    >
+                        Edit
+                    </button>
+
+                    <button
+                        @click="hapusLaporan(index)"
+                    >
+                        Hapus
+                    </button>
+
+                </td>
+
+            </tr>
+
+        </table>
+
+    </div>
+
+</div>
+
+<script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+<script src="js/app.js"></script>
+
+</body>
+</html>

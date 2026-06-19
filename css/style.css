@@ -1,0 +1,134 @@
+/* 
+
+.card-container{
+    display:flex;
+    gap:15px;
+    flex-wrap:wrap;
+    margin-bottom:20px;
+}
+
+.card{
+    background:white;
+    padding:15px;
+    border-radius:8px;
+    box-shadow:0 2px 4px rgba(0,0,0,.1);
+    text-align:center;
+    flex:1;
+}
+
+
+
+.form-group{
+    margin-bottom:15px;
+}
+
+.form-group label{
+    display:block;
+    margin-bottom:5px;
+    font-weight:bold;
+}
+
+.form-group input{
+    width:100%;
+    max-width:300px;
+    padding:8px;
+}
+
+ */
+body{
+    background:#f4f6f9;
+}
+
+#app{
+    max-width:1200px;
+    margin:auto;
+}
+
+.card-container{
+    display:grid;
+    grid-template-columns:
+        repeat(auto-fit,minmax(200px,1fr));
+    gap:15px;
+}
+
+.card{
+    background:white;
+    padding:20px;
+    border-radius:8px;
+    box-shadow:0 2px 4px rgba(0,0,0,.1);
+}
+.card h4{
+    margin:0;
+    color:#666;
+}
+
+.card h2{
+    margin:10px 0 0;
+    color:#1f4e79;
+}
+
+.input-container,
+.table-container{
+    background:white;
+    padding:20px;
+    border-radius:8px;
+    box-shadow:0 2px 4px rgba(0,0,0,.1);
+}
+
+.form-group input,
+.form-group select{
+    width:100%;
+    padding:10px;
+    box-sizing:border-box;
+}
+table{ 
+    width:100%; 
+    border-collapse:collapse; 
+    background:white; 
+    box-shadow:0 2px 4px rgba(0,0,0,.1); 
+} 
+th{ 
+    background:#1f4e79; 
+    color:white; 
+    padding:10px; 
+    border:1px solid #ddd; 
+} 
+td{ 
+    padding:8px; 
+    border:1px solid #ddd; 
+    text-align:center; 
+} 
+tr:nth-child(even){ 
+    background:#f8f9fa; 
+}
+
+.btn{
+    padding:10px 20px;
+    border:none;
+    border-radius:5px;
+    background:#1f4e79;
+    color:white;
+    cursor:pointer;
+}
+.tabs{
+    display:flex;
+    gap:10px;
+    margin-bottom:20px;
+}
+
+.tabs button{
+    padding:12px 24px;
+    border:none;
+    border-radius:6px;
+    background:#e9ecef;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+.tabs button.active{
+    background:#1f4e79;
+    color:white;
+}s
+.tabs button:hover{
+    background:#163a5c;
+}

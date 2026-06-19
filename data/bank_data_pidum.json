@@ -1,0 +1,42 @@
+
+[
+  {
+    "bulan":"2026-01",
+
+    "spdp":{
+      "spdp":120
+    },
+
+    "tahap1":{
+      "p21":60
+    },
+
+    "penuntutan":{
+      "putusanPn":55
+    },
+
+    "upayaHukum":{
+      "banding":4
+    }
+  },
+
+  {
+    "bulan":"2026-02",
+
+    "spdp":{
+      "spdp":135
+    },
+
+    "tahap1":{
+      "p21":70
+    },
+
+    "penuntutan":{
+      "putusanPn":62
+    },
+
+    "upayaHukum":{
+      "banding":5
+    }
+  }
+]
