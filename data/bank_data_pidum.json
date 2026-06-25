@@ -1,42 +1,225 @@
-
 [
-  {
-    "bulan":"2026-01",
+    {
+        "id": 1,
+        "tahun": 2026,
+        "bulan": "2026-01",
 
-    "spdp":{
-      "spdp":120
+        "spdp": {
+            "spdp": 120,
+            "p16": 118,
+            "p17": 20,
+            "pengembalianSpdp": 2,
+            "sp3": 1
+        },
+
+        "tahap1": {
+            "berkasTahap1": 95,
+            "p18": 90,
+            "p19": 86,
+            "p20": 84,
+            "p21": 80,
+            "p21a": 5,
+            "pengembalianBerkas": 3,
+            "sp3TahapBerkas": 1
+        },
+
+        "penuntutan": {
+            "tahap2": 78,
+            "p16a": 78,
+            "ba4": 75,
+            "ba5": 74,
+            "t7": 73,
+            "p26": 70,
+            "p29": 69,
+            "p30": 67,
+            "p33": 65,
+            "p41": 64,
+            "p42": 62,
+            "putusanPn": 60
+        },
+
+        "upayaHukum": {
+            "pengajuanBanding": 5,
+            "putusanBanding": 4,
+            "pengajuanKasasi": 2,
+            "putusanKasasi": 1
+        },
+
+        "eksekusi": {
+            "p48": 58,
+            "ba17": 58,
+            "denda": 20,
+            "biayaPerkara": 58
+        },
+
+        "catatan": ""
     },
 
-    "tahap1":{
-      "p21":60
+    {
+        "id": 2,
+        "tahun": 2026,
+        "bulan": "2026-02",
+
+        "spdp": {
+            "spdp": 135,
+            "p16": 132,
+            "p17": 24,
+            "pengembalianSpdp": 3,
+            "sp3": 2
+        },
+
+        "tahap1": {
+            "berkasTahap1": 104,
+            "p18": 98,
+            "p19": 95,
+            "p20": 91,
+            "p21": 87,
+            "p21a": 6,
+            "pengembalianBerkas": 2,
+            "sp3TahapBerkas": 0
+        },
+
+        "penuntutan": {
+            "tahap2": 84,
+            "p16a": 83,
+            "ba4": 81,
+            "ba5": 80,
+            "t7": 79,
+            "p26": 77,
+            "p29": 75,
+            "p30": 73,
+            "p33": 71,
+            "p41": 69,
+            "p42": 66,
+            "putusanPn": 64
+        },
+
+        "upayaHukum": {
+            "pengajuanBanding": 6,
+            "putusanBanding": 5,
+            "pengajuanKasasi": 3,
+            "putusanKasasi": 2
+        },
+
+        "eksekusi": {
+            "p48": 63,
+            "ba17": 63,
+            "denda": 25,
+            "biayaPerkara": 63
+        },
+
+        "catatan": ""
     },
 
-    "penuntutan":{
-      "putusanPn":55
+    {
+        "id": 3,
+        "tahun": 2026,
+        "bulan": "2026-03",
+
+        "spdp": {
+            "spdp": 128,
+            "p16": 125,
+            "p17": 22,
+            "pengembalianSpdp": 2,
+            "sp3": 1
+        },
+
+        "tahap1": {
+            "berkasTahap1": 101,
+            "p18": 96,
+            "p19": 92,
+            "p20": 89,
+            "p21": 85,
+            "p21a": 5,
+            "pengembalianBerkas": 4,
+            "sp3TahapBerkas": 1
+        },
+
+        "penuntutan": {
+            "tahap2": 81,
+            "p16a": 80,
+            "ba4": 79,
+            "ba5": 77,
+            "t7": 75,
+            "p26": 73,
+            "p29": 71,
+            "p30": 69,
+            "p33": 67,
+            "p41": 65,
+            "p42": 63,
+            "putusanPn": 61
+        },
+
+        "upayaHukum": {
+            "pengajuanBanding": 4,
+            "putusanBanding": 4,
+            "pengajuanKasasi": 2,
+            "putusanKasasi": 2
+        },
+
+        "eksekusi": {
+            "p48": 60,
+            "ba17": 60,
+            "denda": 18,
+            "biayaPerkara": 60
+        },
+
+        "catatan": ""
     },
 
-    "upayaHukum":{
-      "banding":4
+    {
+        "id": 4,
+        "tahun": 2026,
+        "bulan": "2026-04",
+
+        "spdp": {
+            "spdp": 142,
+            "p16": 140,
+            "p17": 28,
+            "pengembalianSpdp": 1,
+            "sp3": 0
+        },
+
+        "tahap1": {
+            "berkasTahap1": 110,
+            "p18": 106,
+            "p19": 102,
+            "p20": 99,
+            "p21": 94,
+            "p21a": 7,
+            "pengembalianBerkas": 2,
+            "sp3TahapBerkas": 0
+        },
+
+        "penuntutan": {
+            "tahap2": 91,
+            "p16a": 90,
+            "ba4": 88,
+            "ba5": 87,
+            "t7": 85,
+            "p26": 82,
+            "p29": 80,
+            "p30": 78,
+            "p33": 75,
+            "p41": 73,
+            "p42": 71,
+            "putusanPn": 68
+        },
+
+        "upayaHukum": {
+            "pengajuanBanding": 7,
+            "putusanBanding": 6,
+            "pengajuanKasasi": 3,
+            "putusanKasasi": 2
+        },
+
+        "eksekusi": {
+            "p48": 66,
+            "ba17": 66,
+            "denda": 27,
+            "biayaPerkara": 66
+        },
+
+        "catatan": ""
     }
-  },
-
-  {
-    "bulan":"2026-02",
-
-    "spdp":{
-      "spdp":135
-    },
-
-    "tahap1":{
-      "p21":70
-    },
-
-    "penuntutan":{
-      "putusanPn":62
-    },
-
-    "upayaHukum":{
-      "banding":5
-    }
-  }
 ]

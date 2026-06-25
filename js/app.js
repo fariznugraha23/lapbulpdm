@@ -1,4 +1,3 @@
-
 const { createApp } = Vue;
 
 createApp({
@@ -7,154 +6,108 @@ createApp({
 
         return {
 
-            tab:'dashboard',
+            tab: 'dashboard',
 
-            bulanDipilih:'',
+            inputTab: 'spdp',
 
-            editIndex:-1,
+            arsip: [],
 
-            arsip:[],
+            bulanDipilih: '',
 
-            laporan:{
-                bulan:'',
+            editIndex: -1,
 
-                spdp:{
-                    spdp:0
-                },
+            schema: FORM_SCHEMA,
 
-                tahap1:{
-                    p21:0
-                },
-
-                penuntutan:{
-                    putusanPn:0
-                },
-
-                upayaHukum:{
-                    banding:0
-                }
-
-            }
+            laporan: {}
 
         };
 
     },
 
-    computed:{
+    computed: {
 
-        laporanAktif(){
-
-            return this.arsip.find(
-                item =>
-                    item.bulan ===
-                    this.bulanDipilih
-            );
-
-        }
+        ...dashboardComputed
 
     },
 
-    methods:{
+methods:{
 
-        simpanLaporan(){
+    ...importExportMethods,
 
-            const data =
-                JSON.parse(
-                    JSON.stringify(
-                        this.laporan
-                    )
-                );
+    ...helperMethods,
 
-            if(this.editIndex >= 0){
+    formBaru(){
 
-                this.arsip.splice(
-                    this.editIndex,
-                    1,
-                    data
-                );
+        this.laporan = {
 
-            }else{
+            id:Date.now(),
 
-                this.arsip.push(data);
+            tahun:new Date().getFullYear(),
 
-            }
+            bulan:'',
 
-            this.editIndex = -1;
+            spdp:{
+                spdp:0,
+                p16:0,
+                p17:0,
+                pengembalianSpdp:0,
+                sp3:0
+            },
 
-            this.laporan = {
+            tahap1:{
+                berkasTahap1:0,
+                p18:0,
+                p19:0,
+                p20:0,
+                p21:0,
+                p21a:0,
+                pengembalianBerkas:0,
+                sp3TahapBerkas:0
+            },
 
-                bulan:'',
+            penuntutan:{
+                tahap2:0,
+                p16a:0,
+                ba4:0,
+                ba5:0,
+                t7:0,
+                p26:0,
+                p29:0,
+                p30:0,
+                p33:0,
+                p41:0,
+                p42:0,
+                putusanPn:0
+            },
 
-                spdp:{
-                    spdp:0
-                },
+            upayaHukum:{
+                pengajuanBanding:0,
+                putusanBanding:0,
+                pengajuanKasasi:0,
+                putusanKasasi:0
+            },
 
-                tahap1:{
-                    p21:0
-                },
+            eksekusi:{
+                p48:0,
+                ba17:0,
+                denda:0,
+                biayaPerkara:0
+            },
 
-                penuntutan:{
-                    putusanPn:0
-                },
+            catatan:''
 
-                upayaHukum:{
-                    banding:0
-                }
+        };
 
-            };
+    }
 
-        },
+},
 
-        editLaporan(index){
+    mounted() {
 
-            this.editIndex = index;
+        this.formBaru();
 
-            this.laporan =
-                JSON.parse(
-                    JSON.stringify(
-                        this.arsip[index]
-                    )
-                );
-
-            this.tab = 'input';
-
-        },
-
-        hapusLaporan(index){
-
-            if(confirm('Hapus laporan?')){
-
-                this.arsip.splice(
-                    index,
-                    1
-                );
-
-            }
-
-        }
-
-    },
-
-    async mounted(){
-
-        const response =
-            await fetch(
-                'data/bank_data_pidum.json'
-            );
-
-        this.arsip =
-            await response.json();
-
-        if(this.arsip.length){
-
-            this.bulanDipilih =
-                this.arsip[
-                    this.arsip.length - 1
-                ].bulan;
-
-        }
+        this.loadData();
 
     }
 
 }).mount('#app');
-

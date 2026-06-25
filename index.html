@@ -1,199 +1,1103 @@
-
 <!DOCTYPE html>
 <html lang="id">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Bank Data PIDUM</title>
 
-    <link rel="stylesheet" href="css/style.css">
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        BDP v1 | Bank Data PIDUM
+    </title>
+
+    <!-- Bootstrap -->
+
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css"
+        rel="stylesheet"
+    >
+
+    <!-- Bootstrap Icons -->
+
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css"
+        rel="stylesheet"
+    >
+
+    <!-- Google Font -->
+
+    <link
+        rel="preconnect"
+        href="https://fonts.googleapis.com"
+    >
+
+    <link
+        rel="preconnect"
+        href="https://fonts.gstatic.com"
+        crossorigin
+    >
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet"
+    >
+
+    <!-- CSS -->
+
+    <link
+        rel="stylesheet"
+        href="css/style.css"
+    >
+
 </head>
+
 <body>
 
 <div id="app">
 
-    <h1>Bank Data PIDUM</h1>
+    <div class="layout">
 
-    <div class="tabs">
+        <!-- ======================================
+             SIDEBAR
+        ======================================= -->
 
-        <button
-            @click="tab='dashboard'"
-            :class="{active:tab==='dashboard'}"
-        >
-            Dashboard
-        </button>
+        <aside class="sidebar">
 
-        <button
-            @click="tab='input'"
-            :class="{active:tab==='input'}"
-        >
-            Input Data
-        </button>
+            <div class="brand">
 
-        <button
-            @click="tab='riwayat'"
-            :class="{active:tab==='riwayat'}"
-        >
-            Riwayat
-        </button>
+                <img
+                    src="assets/logo-kejaksaan.png"
+                    class="logo"
+                >
 
-    </div>
+                <div>
 
-    <!-- DASHBOARD -->
+                    <h3>
+                        BDP v1
+                    </h3>
 
-    <div v-show="tab==='dashboard'">
+                    <small>
+                        Bank Data PIDUM
+                    </small>
 
-        <select v-model="bulanDipilih">
+                </div>
 
-            <option value="">
-                Pilih Bulan
-            </option>
-
-            <option
-                v-for="item in arsip"
-                :key="item.bulan"
-                :value="item.bulan"
-            >
-                {{ item.bulan }}
-            </option>
-
-        </select>
-
-        <div
-            class="card-container"
-            v-if="laporanAktif"
-        >
-
-            <div class="card">
-                <h4>SPDP</h4>
-                <h2>{{ laporanAktif.spdp.spdp }}</h2>
             </div>
 
-            <div class="card">
-                <h4>P-21</h4>
-                <h2>{{ laporanAktif.tahap1.p21 }}</h2>
+            <nav>
+
+                <button
+                    class="menu"
+                    :class="{active:tab=='dashboard'}"
+                    @click="tab='dashboard'"
+                >
+
+                    <i class="bi bi-speedometer2"></i>
+
+                    Dashboard
+
+                </button>
+
+                <button
+                    class="menu"
+                    :class="{active:tab=='input'}"
+                    @click="tab='input'"
+                >
+
+                    <i class="bi bi-pencil-square"></i>
+
+                    Input Data
+
+                </button>
+
+                <button
+                    class="menu"
+                    :class="{active:tab=='riwayat'}"
+                    @click="tab='riwayat'"
+                >
+
+                    <i class="bi bi-clock-history"></i>
+
+                    Riwayat
+
+                </button>
+
+                <button
+                    class="menu"
+                    :class="{active:tab=='laporan'}"
+                    @click="tab='laporan'"
+                >
+
+                    <i class="bi bi-file-earmark-bar-graph"></i>
+
+                    Laporan
+
+                </button>
+
+                <button
+                    class="menu"
+                    :class="{active:tab=='pengaturan'}"
+                    @click="tab='pengaturan'"
+                >
+
+                    <i class="bi bi-gear"></i>
+
+                    Pengaturan
+
+                </button>
+
+            </nav>
+
+            <div class="sidebar-footer">
+
+                BDP v1.0.0
+
             </div>
 
-            <div class="card">
-                <h4>Putusan PN</h4>
-                <h2>{{ laporanAktif.penuntutan.putusanPn }}</h2>
-            </div>
+        </aside>
 
-            <div class="card">
-                <h4>Banding</h4>
-                <h2>{{ laporanAktif.upayaHukum.banding }}</h2>
-            </div>
+        <!-- ======================================
+             MAIN
+        ======================================= -->
 
-        </div>
+        <main class="main">
 
-    </div>
+            <!-- HEADER -->
 
-    <!-- INPUT -->
+            <header class="header">
 
-    <div v-show="tab==='input'">
+                <div>
 
-        <h2>Input Laporan</h2>
+                    <h2>
 
-        <div class="form-group">
-            <label>Bulan</label>
-            <input
-                type="month"
-                v-model="laporan.bulan"
-            >
-        </div>
+                        ⚖ Bank Data PIDUM
 
-        <div class="form-group">
-            <label>SPDP</label>
-            <input
-                type="number"
-                v-model.number="laporan.spdp.spdp"
-            >
-        </div>
+                    </h2>
 
-        <div class="form-group">
-            <label>P-21</label>
-            <input
-                type="number"
-                v-model.number="laporan.tahap1.p21"
-            >
-        </div>
+                    <small>
 
-        <div class="form-group">
-            <label>Putusan PN</label>
-            <input
-                type="number"
-                v-model.number="laporan.penuntutan.putusanPn"
-            >
-        </div>
+                        Bidang Tindak Pidana Umum
 
-        <div class="form-group">
-            <label>Banding</label>
-            <input
-                type="number"
-                v-model.number="laporan.upayaHukum.banding"
-            >
-        </div>
+                    </small>
 
-        <button
-            class="btn"
-            @click="simpanLaporan"
-        >
-            Simpan
-        </button>
+                </div>
 
-    </div>
+                <div class="header-right">
 
-    <!-- RIWAYAT -->
+                    <label>
 
-    <div v-show="tab==='riwayat'">
+                        Bulan Aktif
 
-        <table>
+                    </label>
 
-            <tr>
-                <th>Bulan</th>
-                <th>SPDP</th>
-                <th>P-21</th>
-                <th>Putusan PN</th>
-                <th>Banding</th>
-                <th>Aksi</th>
-            </tr>
-
-            <tr
-                v-for="(item,index) in arsip"
-                :key="index"
-            >
-                <td>{{ item.bulan }}</td>
-                <td>{{ item.spdp.spdp }}</td>
-                <td>{{ item.tahap1.p21 }}</td>
-                <td>{{ item.penuntutan.putusanPn }}</td>
-                <td>{{ item.upayaHukum.banding }}</td>
-
-                <td>
-
-                    <button
-                        @click="editLaporan(index)"
+                    <select
+                        v-model="bulanDipilih"
                     >
-                        Edit
-                    </button>
 
-                    <button
-                        @click="hapusLaporan(index)"
+                        <option
+                            v-for="item in arsip"
+                            :key="item.id"
+                            :value="item.bulan"
+                        >
+
+                            {{ item.bulan }}
+
+                        </option>
+
+                    </select>
+
+                </div>
+
+            </header>
+
+            <!-- CONTENT -->
+
+            <section class="content">
+                                <!-- ===================================================
+                     DASHBOARD
+                ==================================================== -->
+
+                <template v-if="tab=='dashboard'">
+
+                    <div class="page-header">
+
+                        <div>
+
+                            <h3>
+
+                                Dashboard Monitoring
+
+                            </h3>
+
+                            <small>
+
+                                Ringkasan Laporan Bulanan PIDUM
+
+                            </small>
+
+                        </div>
+
+                        <button
+                            class="btn btn-primary"
+                            @click="tab='input'"
+                        >
+
+                            <i class="bi bi-plus-circle"></i>
+
+                            Tambah Laporan
+
+                        </button>
+
+                    </div>
+
+                    <!-- KPI -->
+
+                    <div
+                        class="card-container"
+                        v-if="laporanAktif"
                     >
-                        Hapus
-                    </button>
 
-                </td>
+                        <div
+                            class="dashboard-card"
+                            v-for="card in dashboardCards"
+                            :key="card.title"
+                        >
 
-            </tr>
+                            <div class="icon">
 
-        </table>
+                                <i
+                                    class="bi"
+                                    :class="card.icon"
+                                ></i>
+
+                            </div>
+
+                            <div class="info">
+
+                                <small>
+
+                                    {{ card.title }}
+
+                                </small>
+
+                                <h2>
+
+                                    {{ card.value }}
+
+                                </h2>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <!-- SPDP -->
+
+                    <div
+                        class="section"
+                        v-if="laporanAktif"
+                    >
+
+                        <h4>
+
+                            Pra Penuntutan SPDP
+
+                        </h4>
+
+                        <div class="mini-grid">
+
+                            <div
+                                class="mini-card"
+                                v-for="field in schema.spdp.fields"
+                                :key="field.key"
+                            >
+
+                                <small>
+
+                                    {{ field.label }}
+
+                                </small>
+
+                                <h3>
+
+                                    {{ laporanAktif.spdp[field.key] }}
+
+                                </h3>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <!-- TAHAP I -->
+
+                    <div
+                        class="section"
+                        v-if="laporanAktif"
+                    >
+
+                        <h4>
+
+                            Pra Penuntutan Berkas Tahap I
+
+                        </h4>
+
+                        <div class="mini-grid">
+
+                            <div
+                                class="mini-card"
+                                v-for="field in schema.tahap1.fields"
+                                :key="field.key"
+                            >
+
+                                <small>
+
+                                    {{ field.label }}
+
+                                </small>
+
+                                <h3>
+
+                                    {{ laporanAktif.tahap1[field.key] }}
+
+                                </h3>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <!-- PENUNTUTAN -->
+
+                    <div
+                        class="section"
+                        v-if="laporanAktif"
+                    >
+
+                        <h4>
+
+                            Penuntutan
+
+                        </h4>
+
+                        <div class="mini-grid">
+
+                            <div
+                                class="mini-card"
+                                v-for="field in schema.penuntutan.fields"
+                                :key="field.key"
+                            >
+
+                                <small>
+
+                                    {{ field.label }}
+
+                                </small>
+
+                                <h3>
+
+                                    {{ laporanAktif.penuntutan[field.key] }}
+
+                                </h3>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <!-- UPAYA HUKUM -->
+
+                    <div
+                        class="section"
+                        v-if="laporanAktif"
+                    >
+
+                        <h4>
+
+                            Upaya Hukum
+
+                        </h4>
+
+                        <div class="mini-grid">
+
+                            <div
+                                class="mini-card"
+                                v-for="field in schema.upayaHukum.fields"
+                                :key="field.key"
+                            >
+
+                                <small>
+
+                                    {{ field.label }}
+
+                                </small>
+
+                                <h3>
+
+                                    {{ laporanAktif.upayaHukum[field.key] }}
+
+                                </h3>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <!-- EKSEKUSI -->
+
+                    <div
+                        class="section"
+                        v-if="laporanAktif"
+                    >
+
+                        <h4>
+
+                            Eksekusi
+
+                        </h4>
+
+                        <div class="mini-grid">
+
+                            <div
+                                class="mini-card"
+                                v-for="field in schema.eksekusi.fields"
+                                :key="field.key"
+                            >
+
+                                <small>
+
+                                    {{ field.label }}
+
+                                </small>
+
+                                <h3>
+
+                                    {{ laporanAktif.eksekusi[field.key] }}
+
+                                </h3>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </template>
+                                <!-- ===================================================
+                     INPUT DATA
+                ==================================================== -->
+
+                <template v-if="tab=='input'">
+
+                    <div class="page-header">
+
+                        <div>
+
+                            <h3>
+
+                                Input Laporan Bulanan
+
+                            </h3>
+
+                            <small>
+
+                                Lengkapi seluruh data kemudian klik Simpan
+
+                            </small>
+
+                        </div>
+
+                        <button
+                            class="btn btn-success"
+                            @click="simpanLaporan"
+                        >
+
+                            <i class="bi bi-floppy"></i>
+
+                            Simpan Laporan
+
+                        </button>
+
+                    </div>
+
+                    <div class="form-card">
+
+                        <div class="row mb-4">
+
+                            <div class="col-md-3">
+
+                                <label class="form-label">
+
+                                    Tahun
+
+                                </label>
+
+                                <input
+                                    type="number"
+                                    class="form-control"
+                                    v-model.number="laporan.tahun"
+                                >
+
+                            </div>
+
+                            <div class="col-md-3">
+
+                                <label class="form-label">
+
+                                    Bulan
+
+                                </label>
+
+                                <input
+                                    type="month"
+                                    class="form-control"
+                                    v-model="laporan.bulan"
+                                >
+
+                            </div>
+
+                        </div>
+
+                        <!-- TAB -->
+
+                        <ul class="nav nav-pills mb-4">
+
+                            <li class="nav-item">
+
+                                <button
+                                    class="nav-link"
+                                    :class="{active:inputTab=='spdp'}"
+                                    @click="inputTab='spdp'"
+                                >
+
+                                    SPDP
+
+                                </button>
+
+                            </li>
+
+                            <li class="nav-item">
+
+                                <button
+                                    class="nav-link"
+                                    :class="{active:inputTab=='tahap1'}"
+                                    @click="inputTab='tahap1'"
+                                >
+
+                                    Tahap I
+
+                                </button>
+
+                            </li>
+
+                            <li class="nav-item">
+
+                                <button
+                                    class="nav-link"
+                                    :class="{active:inputTab=='penuntutan'}"
+                                    @click="inputTab='penuntutan'"
+                                >
+
+                                    Penuntutan
+
+                                </button>
+
+                            </li>
+
+                            <li class="nav-item">
+
+                                <button
+                                    class="nav-link"
+                                    :class="{active:inputTab=='upayaHukum'}"
+                                    @click="inputTab='upayaHukum'"
+                                >
+
+                                    Upaya Hukum
+
+                                </button>
+
+                            </li>
+
+                            <li class="nav-item">
+
+                                <button
+                                    class="nav-link"
+                                    :class="{active:inputTab=='eksekusi'}"
+                                    @click="inputTab='eksekusi'"
+                                >
+
+                                    Eksekusi
+
+                                </button>
+
+                            </li>
+
+                        </ul>
+
+                        <!-- SPDP -->
+
+                        <div
+                            v-if="inputTab=='spdp'"
+                            class="row"
+                        >
+
+                            <div
+                                class="col-md-3 mb-3"
+                                v-for="field in schema.spdp.fields"
+                                :key="field.key"
+                            >
+
+                                <label class="form-label">
+
+                                    {{ field.label }}
+
+                                </label>
+
+                                <input
+                                    type="number"
+                                    min="0"
+                                    class="form-control"
+                                    v-model.number="laporan.spdp[field.key]"
+                                >
+
+                            </div>
+
+                        </div>
+
+                        <!-- TAHAP I -->
+
+                        <div
+                            v-if="inputTab=='tahap1'"
+                            class="row"
+                        >
+
+                            <div
+                                class="col-md-3 mb-3"
+                                v-for="field in schema.tahap1.fields"
+                                :key="field.key"
+                            >
+
+                                <label class="form-label">
+
+                                    {{ field.label }}
+
+                                </label>
+
+                                <input
+                                    type="number"
+                                    min="0"
+                                    class="form-control"
+                                    v-model.number="laporan.tahap1[field.key]"
+                                >
+
+                            </div>
+
+                        </div>
+
+                        <!-- PENUNTUTAN -->
+
+                        <div
+                            v-if="inputTab=='penuntutan'"
+                            class="row"
+                        >
+
+                            <div
+                                class="col-md-3 mb-3"
+                                v-for="field in schema.penuntutan.fields"
+                                :key="field.key"
+                            >
+
+                                <label class="form-label">
+
+                                    {{ field.label }}
+
+                                </label>
+
+                                <input
+                                    type="number"
+                                    min="0"
+                                    class="form-control"
+                                    v-model.number="laporan.penuntutan[field.key]"
+                                >
+
+                            </div>
+
+                        </div>
+
+                        <!-- UPAYA HUKUM -->
+
+                        <div
+                            v-if="inputTab=='upayaHukum'"
+                            class="row"
+                        >
+
+                            <div
+                                class="col-md-3 mb-3"
+                                v-for="field in schema.upayaHukum.fields"
+                                :key="field.key"
+                            >
+
+                                <label class="form-label">
+
+                                    {{ field.label }}
+
+                                </label>
+
+                                <input
+                                    type="number"
+                                    min="0"
+                                    class="form-control"
+                                    v-model.number="laporan.upayaHukum[field.key]"
+                                >
+
+                            </div>
+
+                        </div>
+
+                        <!-- EKSEKUSI -->
+
+                        <div
+                            v-if="inputTab=='eksekusi'"
+                            class="row"
+                        >
+
+                            <div
+                                class="col-md-3 mb-3"
+                                v-for="field in schema.eksekusi.fields"
+                                :key="field.key"
+                            >
+
+                                <label class="form-label">
+
+                                    {{ field.label }}
+
+                                </label>
+
+                                <input
+                                    type="number"
+                                    min="0"
+                                    class="form-control"
+                                    v-model.number="laporan.eksekusi[field.key]"
+                                >
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </template>
+                                <!-- ===================================================
+                     RIWAYAT
+                ==================================================== -->
+
+                <template v-if="tab=='riwayat'">
+
+                    <div class="page-header">
+
+                        <div>
+
+                            <h3>
+
+                                Riwayat Laporan
+
+                            </h3>
+
+                            <small>
+
+                                Seluruh laporan bulanan PIDUM
+
+                            </small>
+
+                        </div>
+
+                        <button
+                            class="btn btn-primary"
+                            @click="exportJson()"
+                        >
+
+                            <i class="bi bi-download"></i>
+
+                            Export JSON
+
+                        </button>
+
+                    </div>
+
+                    <div class="table-responsive">
+
+                        <table class="table table-bordered table-hover align-middle">
+
+                            <thead>
+
+                                <tr>
+
+                                    <th>No</th>
+
+                                    <th>Bulan</th>
+
+                                    <th>Tahun</th>
+
+                                    <th>SPDP</th>
+
+                                    <th>P-21</th>
+
+                                    <th>Putusan PN</th>
+
+                                    <th>Banding</th>
+
+                                    <th width="180">
+
+                                        Aksi
+
+                                    </th>
+
+                                </tr>
+
+                            </thead>
+
+                            <tbody>
+
+                                <tr
+                                    v-for="(item,index) in arsip"
+                                    :key="item.id"
+                                >
+
+                                    <td>
+
+                                        {{ index+1 }}
+
+                                    </td>
+
+                                    <td>
+
+                                        {{ item.bulan }}
+
+                                    </td>
+
+                                    <td>
+
+                                        {{ item.tahun }}
+
+                                    </td>
+
+                                    <td>
+
+                                        {{ item.spdp.spdp }}
+
+                                    </td>
+
+                                    <td>
+
+                                        {{ item.tahap1.p21 }}
+
+                                    </td>
+
+                                    <td>
+
+                                        {{ item.penuntutan.putusanPn }}
+
+                                    </td>
+
+                                    <td>
+
+                                        {{ item.upayaHukum.pengajuanBanding }}
+
+                                    </td>
+
+                                    <td>
+
+                                        <button
+                                            class="btn btn-sm btn-info"
+                                            @click="detail(item)"
+                                        >
+
+                                            <i class="bi bi-eye"></i>
+
+                                        </button>
+
+                                        <button
+                                            class="btn btn-sm btn-warning"
+                                            @click="editLaporan(index)"
+                                        >
+
+                                            <i class="bi bi-pencil"></i>
+
+                                        </button>
+
+                                        <button
+                                            class="btn btn-sm btn-danger"
+                                            @click="hapusLaporan(index)"
+                                        >
+
+                                            <i class="bi bi-trash"></i>
+
+                                        </button>
+
+                                    </td>
+
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </template>
+
+                <!-- ===================================================
+                     LAPORAN
+                ==================================================== -->
+
+                <template v-if="tab=='laporan'">
+
+                    <div class="page-header">
+
+                        <div>
+
+                            <h3>
+
+                                Ringkasan Laporan
+
+                            </h3>
+
+                            <small>
+
+                                Ringkasan otomatis berdasarkan bulan aktif
+
+                            </small>
+
+                        </div>
+
+                    </div>
+
+                    <div
+                        class="form-card"
+                        v-if="laporanAktif"
+                    >
+
+                        <textarea
+                            class="form-control"
+                            rows="12"
+                            readonly
+                        >{{ summary(laporanAktif) }}</textarea>
+
+                    </div>
+
+                </template>
+
+                <!-- ===================================================
+                     PENGATURAN
+                ==================================================== -->
+
+                <template v-if="tab=='pengaturan'">
+
+                    <div class="page-header">
+
+                        <div>
+
+                            <h3>
+
+                                Pengaturan
+
+                            </h3>
+
+                            <small>
+
+                                Import / Export Data
+
+                            </small>
+
+                        </div>
+
+                    </div>
+
+                    <div class="form-card">
+
+                        <div class="mb-4">
+
+                            <label class="form-label">
+
+                                Import Bank Data
+
+                            </label>
+
+                            <input
+                                type="file"
+                                class="form-control"
+                                accept=".json"
+                                @change="importJson"
+                            >
+
+                        </div>
+
+                        <div>
+
+                            <button
+                                class="btn btn-primary"
+                                @click="exportJson()"
+                            >
+
+                                <i class="bi bi-download"></i>
+
+                                Export JSON
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </template>
+
+            </section>
+
+            <!-- ===================================================
+                 FOOTER
+            ==================================================== -->
+
+            <footer>
+
+                <strong>
+
+                    BDP v1.0
+
+                </strong>
+
+                |
+
+                Bank Data Bidang Tindak Pidana Umum
+
+                |
+
+                Developed by Faiz
+
+            </footer>
+
+        </main>
 
     </div>
 
 </div>
 
 <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+
+<script src="js/schema.js"></script>
+<script src="js/helper.js"></script>
+<script src="js/importExport.js"></script>
+<script src="js/dashboard.js"></script>
 <script src="js/app.js"></script>
 
 </body>
+
 </html>
